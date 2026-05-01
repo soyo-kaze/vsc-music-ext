@@ -1,0 +1,68 @@
+{
+  "name": "vsc-music-ext",
+  "displayName": "vsc-music-ext",
+  "description": "",
+  "version": "0.0.1",
+  "publisher": "soyokaze",
+  "engines": {
+    "vscode": "^1.116.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vsc-music-ext.helloWorld",
+        "title": "Hello World"
+      },
+      {
+        "command": "vsc-music-ext.time",
+        "title": "Time"
+      },
+      {
+        "command": "music-controller.playPause",
+        "title": "Music: Play/Pause",
+        "icon": "$(play)"
+      },
+      {
+        "command": "music-controller.nextTrack",
+        "title": "Music: Next Track",
+        "icon": "$(chevron-right)"
+      },
+      {
+        "command": "music-controller.prevTrack",
+        "title": "Music: Previous Track",
+        "icon": "$(chevron-left)"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "yarn run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "yarn run compile-tests && yarn run compile && yarn run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^25.6.0",
+    "@types/vscode": "^1.116.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.3",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1",
+    "webpack": "^5.105.3",
+    "webpack-cli": "^6.0.1"
+  }
+}
