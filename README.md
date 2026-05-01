@@ -1,5 +1,11 @@
 # Welcome to your VS Code Extension
 
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Platform](https://img.shields.io/badge/platform-Ubuntu-orange)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+> **Warning:** This extension currently supports **Ubuntu** only. Compatibility with other Linux distributions or operating systems is not guaranteed.
+
 ## What's in the folder
 
 - This folder contains all of the files necessary for your extension.
@@ -11,7 +17,7 @@
 
 ## Setup
 
-- install the recommended extensions (amodio.tsl-problem-matcher, ms-vscode.extension-test-runner, and dbaeumer.vscode-eslint)
+- Install the recommended extensions (amodio.tsl-problem-matcher, ms-vscode.extension-test-runner, and dbaeumer.vscode-eslint).
 
 ## Get up and running straight away
 
@@ -31,13 +37,85 @@
 
 ## Run tests
 
-- Install the [Extension Test Runner](https://marketplace.visualstudio.com/items?itemName=ms-vscode.extension-test-runner)
+- Install the [Extension Test Runner](https://marketplace.visualstudio.com/items?itemName=ms-vscode.extension-test-runner).
 - Run the "watch" task via the **Tasks: Run Task** command. Make sure this is running, or tests might not be discovered.
-- Open the Testing view from the activity bar and click the Run Test" button, or use the hotkey `Ctrl/Cmd + ; A`
+- Open the Testing view from the activity bar and click the Run Test" button, or use the hotkey `Ctrl/Cmd + ; A`.
 - See the output of the test result in the Test Results view.
 - Make changes to `src/test/extension.test.ts` or create new test files inside the `test` folder.
   - The provided test runner will only consider files matching the name pattern `**.test.ts`.
   - You can create folders inside the `test` folder to structure your tests any way you want.
+
+## Contributing
+
+We welcome contributions to improve this extension! Follow these steps to contribute:
+
+1. **Fork the Repository**:
+   - Click the "Fork" button on the GitHub repository page.
+
+2. **Clone Your Fork**:
+
+   ```bash
+   git clone https://github.com/<your-username>/vsc-music-ext.git
+   cd vsc-music-ext
+   ```
+
+3. **Install Dependencies**:
+
+   ```bash
+   npm install
+   ```
+
+4. **Make Changes**:
+   - Edit the code in the `src/` folder.
+
+5. **Test Your Changes**:
+   - Run the extension locally by pressing `F5` in VS Code.
+   - Ensure all tests pass:
+     ```bash
+     npm test
+     ```
+
+6. **Submit a Pull Request**:
+   - Push your changes to your fork:
+     ```bash
+     git push origin <branch-name>
+     ```
+   - Open a pull request on the original repository.
+
+## Development and Testing
+
+To develop and test the extension locally:
+
+1. **Install Required Tools**:
+   - Ensure `playerctl` is installed on your Ubuntu system:
+     ```bash
+     sudo apt install -y playerctl
+     ```
+
+2. **Run the Extension**:
+   - Open the project in VS Code.
+   - Press `F5` to launch a new VS Code window with the extension loaded.
+
+3. **Debugging**:
+   - Add breakpoints in `src/extension.ts` to debug your code.
+   - Use the Debug Console to view logs.
+
+4. **Build the Extension**:
+   - Run the build script:
+     ```bash
+     npm run build
+     ```
+
+5. **Package the Extension**:
+   - Create a `.vsix` file for local installation:
+     ```bash
+     npx vsce package
+     ```
+
+6. **Install Locally**:
+   - Install the `.vsix` file in VS Code:
+     - Open the Extensions view (`Ctrl+Shift+X`).
+     - Click the `...` menu and select **Install from VSIX...**.
 
 ## Go further
 
